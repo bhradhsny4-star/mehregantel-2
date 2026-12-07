@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17131f"><title>پنل مدیریت | مهرگان تل</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="admin-body">
+  <div id="loginView" class="login-wrap hidden">
+    <div class="login-card">
+      <div class="brand-mark">م</div><div class="eyebrow">MEHREGAN TEL</div>
+      <h1>ورود به مدیریت</h1><p class="muted">برای ورود به پنل خصوصی فروشگاه، اطلاعات ورود را بنویسید.</p>
+      <form id="loginForm" class="form-stack">
+        <label>نام کاربری<input name="username" autocomplete="username" value="admin" required></label>
+        <label>رمز عبور<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="btn primary full" type="submit">ورود به پنل</button><div id="loginError" class="form-error"></div>
+      </form>
+      <div class="login-foot">پنل خصوصی فروشگاه مهرگان تل</div>
+    </div>
+  </div>
+
+  <div id="appView" class="admin-shell hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><div class="brand-mark small">م</div><div><strong>مهرگان تل</strong><small>مدیریت فروشگاه</small></div></div>
+      <div class="side-caption">منوی اصلی</div>
+      <nav id="mainNav">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> نمای کلی</button>
+        <button class="nav-link" data-page="products"><span>▣</span> کالاها و انبار</button>
+        <button class="nav-link" data-page="customers"><span>♙</span> مشتریان</button>
+        <button class="nav-link" data-page="loyalty"><span>♛</span> باشگاه مشتریان</button>
+        <button class="nav-link" data-page="siteEditor"><span>✎</span> ویرایش ظاهر فروشگاه</button>
+        <button class="nav-link" data-page="repairs"><span>⌁</span> تعمیرات</button>
+        <button class="nav-link" data-page="sales"><span>＋</span> فروش حضوری</button>
+        <button class="nav-link" data-page="expenses"><span>◈</span> هزینه‌ها</button>
+        <button class="nav-link" data-page="orders"><span>▤</span> سفارش‌های اینترنتی</button>
+        <button class="nav-link" data-page="sms"><span>✉</span> پیامک‌ها</button>
+      </nav>
+      <div class="sidebar-bottom"><a href="/" target="_blank" class="store-link">↗ مشاهده فروشگاه عمومی</a><button id="logoutBtn" class="nav-link logout"><span>⇥</span> خروج از حساب</button></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div><div class="eyebrow">MEHREGAN TEL / MANAGEMENT</div><h1 id="pageTitle">نمای کلی</h1></div><div class="top-actions"><span class="online-dot"></span><span class="muted small-text">پنل مدیریت</span><button id="exportBtn" class="btn outline">پشتیبان اطلاعات ↓</button></div></header>
+      <div id="notice" class="notice hidden"></div>
+      <section id="pageContent" class="page-content"><div class="loading">در حال بارگذاری…</div></section>
+      <footer class="app-footer">مهرگان تل · سیستم مدیریت فروش و خدمات</footer>
+    </main>
+  </div>
+  <script src="/static/admin.js"></script>
+</body>
+</html>

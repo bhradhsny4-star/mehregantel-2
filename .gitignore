@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Secrets
+.env
+.secret
+
+# Local and hosted data (never commit customer records or uploads)
+/data/*
+!/data/.gitkeep
+/static/uploads/*
+!/static/uploads/.gitkeep

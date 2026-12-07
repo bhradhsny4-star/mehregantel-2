@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17131f"><meta name="description" content="فروشگاه اینترنتی مهرگان تل؛ خرید لوازم جانبی موبایل و ثبت سفارش آنلاین.">
+  <title>فروشگاه مهرگان تل | خرید آنلاین</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="store-body">
+  <header class="store-header"><div class="store-header-inner">
+    <a class="store-logo" href="/"><div class="brand-mark">م</div><div><strong data-content-key="store_name">فروشگاه مهرگان تل</strong><small>MEHREGAN TEL</small></div></a>
+    <div class="store-search"><input id="searchInput" placeholder="جست‌وجوی کالا…" aria-label="جست‌وجوی کالا"></div>
+    <button class="account-button" id="accountOpen">ورود / پروفایل</button>
+    <button class="cart-button" id="cartOpen">سبد خرید <span id="cartCount">۰</span></button>
+  </div></header>
+  <div id="editorBanner" class="editor-banner hidden">حالت ویرایش مدیریت فعال است؛ روی نوشته‌ها کلیک کنید و متن را تغییر دهید. برای ذخیره، از متن خارج شوید.</div>
+  <section class="hero"><div class="hero-inner"><div><div class="eyebrow">MEHREGAN TEL ONLINE STORE</div><h1 data-content-key="hero_title">خرید راحت، از مهرگان تل</h1><p data-content-key="hero_text">لوازم جانبی و محصولات موبایل را ببینید، به سبد خرید اضافه کنید و سفارش خود را آنلاین ثبت کنید. برای پرداخت اینترنتی و ارسال، وضعیت سفارش با فروشگاه هماهنگ می‌شود.</p><a class="btn primary" data-content-key="hero_button" href="#products">مشاهده محصولات</a></div><div class="hero-bubble" id="heroImageEditor" title="تصویر بنر">✦</div></div></section>
+  <main class="store-main" id="products">
+    <div class="store-section-head"><h2 data-content-key="products_title">محصولات فروشگاه</h2><span class="muted small-text" id="productCount">در حال دریافت کالاها…</span></div>
+    <div id="productGrid" class="product-grid"><div class="empty-products">در حال بارگذاری محصولات…</div></div>
+    <div class="payment-note" style="margin-top:24px">توجه: درگاه‌های زرین‌پال و اسنپ‌پی در این نسخه هنوز به حساب پذیرنده متصل نشده‌اند. تا زمان تکمیل اتصال، ثبت سفارش به معنی پرداخت موفق نیست و فروشگاه برای هماهنگی با شما تماس می‌گیرد. هزینه ارسال نیز پس از بررسی مقصد اعلام می‌شود.</div>
+  </main>
+  <footer class="store-footer" data-content-key="footer_text">فروشگاه اینترنتی مهرگان تل · برای راهنمایی درباره سفارش با فروشگاه تماس بگیرید.</footer>
+
+  <div id="accountModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="حساب مشتری"><div class="modal account-modal">
+    <div class="modal-head"><h2>حساب مشتری مهرگان‌تل</h2><button class="icon-btn" id="accountClose">×</button></div>
+    <section id="accountAuthPanel">
+      <div class="account-tabs"><button id="loginTab" class="btn primary small" type="button">ورود</button><button id="registerTab" class="btn outline small" type="button">ساخت حساب</button></div>
+      <form id="customerLoginForm" class="form-stack"><label>شماره موبایل<input name="phone" required placeholder="09…" autocomplete="tel"></label><label>رمز عبور<input name="password" type="password" required minlength="8" autocomplete="current-password"></label><button class="btn primary full" type="submit">ورود به حساب</button><div class="form-error" id="customerLoginError"></div></form>
+      <form id="customerRegisterForm" class="form-stack hidden"><label>نام و نام خانوادگی<input name="name" required minlength="2"></label><label>شماره موبایل<input name="phone" required placeholder="09…" autocomplete="tel"></label><label>رمز عبور (حداقل ۸ نویسه)<input name="password" type="password" required minlength="8" autocomplete="new-password"></label><button class="btn primary full" type="submit">ساخت حساب مشتری</button><div class="form-error" id="customerRegisterError"></div></form>
+      <div class="payment-note" style="margin-top:14px">ورود فعلی با رمز عبور انجام می‌شود. تأیید شماره با کد پیامکی پس از اتصال پنل پیامک فعال خواهد شد.</div>
+    </section>
+    <section id="accountProfilePanel" class="hidden">
+      <div id="customerProfileSummary"></div>
+      <form id="customerProfileForm" class="form-stack profile-edit-form">
+        <label>نام نمایشی<input name="display_name" required minlength="2" maxlength="60"></label>
+        <label>عکس پروفایل<input name="avatar_file" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <div class="muted small-text">عکس PNG، JPG یا WebP تا حداکثر ۲ مگابایت.</div>
+        <button class="btn primary" type="submit">ذخیره پروفایل</button><div id="profileEditError" class="form-error"></div>
+      </form>
+      <div id="customerRewards"></div>
+      <div id="customerOrders" class="customer-orders"></div>
+      <button id="customerLogout" class="btn outline full" type="button">خروج از حساب</button>
+    </section>
+  </div></div>
+
+  <div id="cartModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="سبد خرید"><div class="modal">
+    <div class="modal-head"><h2>سبد خرید شما</h2><button class="icon-btn" id="cartClose">×</button></div>
+    <div id="cartContents"></div>
+    <div id="checkoutArea" class="hidden">
+      <div id="checkoutAccountRequired" class="payment-note">برای ثبت سفارش باید وارد حساب مشتری شوید. از دکمه «ورود / پروفایل» در بالای صفحه استفاده کنید.</div>
+      <div id="checkoutSignedIn" class="hidden">
+      <h3 style="font-size:15px;margin:18px 0 12px">اطلاعات تحویل سفارش</h3>
+      <form id="checkoutForm" class="form-stack">
+        <div class="checkout-grid">
+          <label>نام و نام خانوادگی<input name="customer_name" required></label>
+          <label>شماره موبایل<input name="customer_phone" required placeholder="09…"></label>
+          <label>شهر<input name="city" required></label>
+          <label>کدپستی<input name="postal_code"></label>
+          <label class="full-row">آدرس کامل<input name="address" required minlength="5"></label>
+          <label class="full-row">توضیحات سفارش<textarea name="note" placeholder="نشانی دقیق، پلاک، واحد و…"></textarea></label>
+          <label class="full-row">روش پرداخت<select name="payment_method"><option value="zarinpal">زرین‌پال (اتصال درگاه هنوز انجام نشده)</option><option value="snappay">اسنپ‌پی (نیازمند تأیید پذیرندگی و اتصال)</option><option value="cod">پرداخت هنگام تحویل، با هماهنگی فروشگاه</option></select></label>
+        </div>
+        <div class="payment-note">در این نسخه سفارش در سیستم فروشگاه ثبت می‌شود، اما پرداخت واقعی آنلاین فعال نیست. بعد از ثبت، فروشگاه برای تأیید مبلغ نهایی، هزینه ارسال و نحوه پرداخت با شما هماهنگ می‌کند.</div>
+        <button class="btn primary full" type="submit">ثبت سفارش</button>
+        <div id="checkoutError" class="form-error"></div>
+      </form>
+      </div>
+    </div>
+  </div></div>
+  <script src="/static/store.js"></script>
+</body>
+</html>
