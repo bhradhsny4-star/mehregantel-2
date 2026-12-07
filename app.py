@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Optional
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.sessions import SessionMiddleware
@@ -516,6 +516,17 @@ def customer_upsert(db: sqlite3.Connection, name: str, phone: str, city: str = "
 
 def row_dicts(rows):
     return [dict(row) for row in rows]
+
+
+@app.get("/sitemap.xml", include_in_schema=False)
+def sitemap():
+    xml = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://mehregantel-2.onrender.com/</loc>
+  </url>
+</urlset>"""
+    return Response(content=xml, media_type="application/xml")
 
 
 @app.get("/")
