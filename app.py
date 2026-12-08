@@ -522,11 +522,11 @@ def row_dicts(rows):
 def robots_txt():
     """Allow search engines to crawl public pages and point them to the sitemap."""
     return (
-        "User-agent: *\\n"
-        "Allow: /\\n"
-        "Disallow: /admin\\n"
-        "Disallow: /api/\\n"
-        "Sitemap: https://mehregantel-2.onrender.com/sitemap.xml\\n"
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /admin\n"
+        "Disallow: /api/\n"
+        "Sitemap: https://mehregantel-2.onrender.com/sitemap.xml\n"
     )
 
 
