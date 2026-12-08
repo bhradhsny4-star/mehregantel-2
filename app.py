@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Optional
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.sessions import SessionMiddleware
@@ -518,14 +518,28 @@ def row_dicts(rows):
     return [dict(row) for row in rows]
 
 
-@app.get("/sitemap.xml", include_in_schema=False)
+@app.get("/robots.txt", response_class=PlainTextResponse)
+def robots_txt():
+    """Allow search engines to crawl public pages and point them to the sitemap."""
+    return (
+        "User-agent: *\\n"
+        "Allow: /\\n"
+        "Disallow: /admin\\n"
+        "Disallow: /api/\\n"
+        "Sitemap: https://mehregantel-2.onrender.com/sitemap.xml\\n"
+    )
+
+
+@app.get("/sitemap.xml")
 def sitemap():
+    """XML sitemap for the public storefront."""
     xml = """<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mehregantel-2.onrender.com/</loc>
   </url>
-</urlset>"""
+</urlset>
+"""
     return Response(content=xml, media_type="application/xml")
 
 
